@@ -1,4 +1,4 @@
-import { loadClinicData, saveClinicData } from "./services/storage-service.js";
+import { loadClinicData, saveClinicData } from "./services/storage-service.js?v=doctor-update-2";
 import { bookAppointment, updateAppointmentStatus } from "./services/clinic-service.js";
 import {
   formatDate,

@@ -1,0 +1,9 @@
+services:
+  medislot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: medislot
+    ports:
+      - "8080:80"
+    restart: unless-stopped

@@ -39,7 +39,15 @@ export function createDemoData() {
     { doctorId: 9, name: "Dr. Aisha Kapoor", email: "aisha.kapoor@example.test", phone: "9000000009", specializationId: 8, adminId: 1 },
     { doctorId: 10, name: "Dr. Dev Patel", email: "dev.patel@example.test", phone: "9000000010", specializationId: 9, adminId: 1 },
     { doctorId: 11, name: "Dr. Ishan Rao", email: "ishan.rao@example.test", phone: "9000000011", specializationId: 10, adminId: 1 },
-    { doctorId: 12, name: "Dr. Kavya Shah", email: "kavya.shah@example.test", phone: "9000000012", specializationId: 11, adminId: 1 }
+    { doctorId: 12, name: "Dr. Kavya Shah", email: "kavya.shah@example.test", phone: "9000000012", specializationId: 11, adminId: 1 },
+    { doctorId: 13, name: "Dr. Sana Qureshi", email: "sana.qureshi@example.test", phone: "9000000013", specializationId: 1, adminId: 1 },
+    { doctorId: 14, name: "Dr. Rahul Varma", email: "rahul.varma@example.test", phone: "9000000014", specializationId: 4, adminId: 1 },
+    { doctorId: 15, name: "Dr. Pooja Bhat", email: "pooja.bhat@example.test", phone: "9000000015", specializationId: 5, adminId: 1 },
+    { doctorId: 16, name: "Dr. Samuel Thomas", email: "samuel.thomas@example.test", phone: "9000000016", specializationId: 6, adminId: 1 },
+    { doctorId: 17, name: "Dr. Nidhi Kapoor", email: "nidhi.kapoor@example.test", phone: "9000000017", specializationId: 7, adminId: 1 },
+    { doctorId: 18, name: "Dr. Aditya Bose", email: "aditya.bose@example.test", phone: "9000000018", specializationId: 10, adminId: 1 },
+    { doctorId: 19, name: "Dr. Leena George", email: "leena.george@example.test", phone: "9000000019", specializationId: 8, adminId: 1 },
+    { doctorId: 20, name: "Dr. Manish Jain", email: "manish.jain@example.test", phone: "9000000020", specializationId: 11, adminId: 1 }
   ];
 
   const times = [

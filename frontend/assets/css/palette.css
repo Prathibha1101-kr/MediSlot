@@ -1,0 +1,140 @@
+:root {
+  --palette-navy: #131a2f;
+  --palette-indigo: #2e4493;
+  --palette-blue: #11a2d7;
+  --palette-soft: #e5f3fa;
+}
+
+body,
+.header,
+.search-panel,
+.specialty-card,
+.doctor-card,
+.booking-form,
+.appointment-item,
+.stat-card,
+.admin-table-wrap,
+.modal-card {
+  background-color: #fff;
+}
+
+body {
+  color: var(--palette-navy);
+  background: var(--palette-soft);
+}
+
+.topline,
+footer {
+  background: var(--palette-navy);
+  color: var(--palette-soft);
+}
+
+.topline span,
+.brand > span:last-child,
+.nav a:hover,
+.doctor-body span,
+.float-icon,
+.cancel-btn:hover,
+.card-arrow {
+  color: var(--palette-blue);
+}
+
+.brand,
+.brand-mark,
+.eyebrow,
+.hero h1 em,
+.section h2 em,
+.booking-intro h2 em,
+.admin-hero h1 em,
+.btn-outline,
+.small-btn,
+.status,
+.stat-card b,
+.cancel-btn,
+td button,
+.modal-card h2 {
+  color: var(--palette-indigo);
+}
+
+.brand-mark,
+.specialty-icon,
+.pulse,
+.float-icon,
+.avatar-stack i,
+.doctor-avatar,
+.small-btn,
+.status,
+.booking-note,
+td button {
+  background: var(--palette-soft);
+}
+
+.btn-primary,
+.pulse,
+.trust-row .avatar-stack i {
+  background-color: var(--palette-indigo);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--palette-navy);
+}
+
+.hero,
+.booking-section,
+.doctors-section,
+.admin-view {
+  background: linear-gradient(135deg, #fff 0%, var(--palette-soft) 100%);
+}
+
+.hero-circle,
+.doctor-avatar,
+.hero-copy .eyebrow {
+  background: linear-gradient(145deg, #dceffa 0%, var(--palette-soft) 100%);
+}
+
+.coral,
+.lilac,
+.blue,
+.green,
+.yellow {
+  background: var(--palette-soft);
+  color: var(--palette-indigo);
+}
+
+.specialty-card:hover,
+.doctor-card:hover,
+.small-btn:hover,
+.field textarea:focus,
+.field input:focus,
+.field select:focus,
+td button:hover {
+  border-color: var(--palette-blue);
+}
+
+.field textarea:focus,
+.field input:focus,
+.field select:focus {
+  box-shadow: 0 0 0 3px rgb(17 162 215 / 13%);
+}
+
+.status.confirmed,
+.status.available,
+.status.completed {
+  background: var(--palette-soft);
+  color: var(--palette-indigo);
+}
+
+.status.booked {
+  background: #eef7fb;
+  color: var(--palette-navy);
+}
+
+.status.cancelled {
+  background: #f0f2f7;
+  color: #596580;
+}
+
+th {
+  background: var(--palette-soft);
+}

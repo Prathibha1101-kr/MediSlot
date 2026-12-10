@@ -1,4 +1,4 @@
-import { createDemoData, STORAGE_KEY } from "../data/demo-data.js";
+import { createDemoData, STORAGE_KEY } from "../data/demo-data.js?v=doctor-update-2";
 
 const collectionNames = ["admins", "specializations", "patients", "doctors", "slots", "appointments"];
 const demoCatalogs = [

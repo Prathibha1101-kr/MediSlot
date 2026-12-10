@@ -1,136 +1,119 @@
-# MediSlot 🏥
-### Digital Appointment Scheduling System for Multi-Specialty Clinics
+# MediSlot
 
-## 📌 About the Project
+MediSlot is a responsive digital appointment scheduling demo for a multi-specialty clinic. Patients can search for doctors, view specialties, select available slots, and manage demo appointments. An administrator view summarizes appointments and schema records.
 
-MediSlot is a web-based Digital Appointment Scheduling System designed for multi-specialty clinics. It aims to simplify the traditional appointment booking process by providing a centralized platform where patients can find doctors, check their availability, and book appointments conveniently.
+## Current Features
 
-The system also allows doctors to manage their availability and administrators to manage doctors, patients, and appointments efficiently.
+- Search for doctors by name, email, or specialization
+- Filter doctors by 11 clinic specialties
+- Browse profiles for 20 sample doctors
+- Book appointments from available time slots
+- View, complete, or cancel appointments
+- Export appointment records as CSV
+- Use a browser-only admin dashboard
+- Store demo records in `localStorage`
+- Run the complete frontend in Docker
 
-## 🎯 Objectives
+## Technology
 
-- Simplify the appointment booking process.
-- Allow patients to search for doctors based on specialization.
-- Display available appointment dates and time slots.
-- Enable patients to book, cancel, and reschedule appointments.
-- Help doctors manage their availability and appointments.
-- Provide administrators with centralized management facilities.
-- Prevent duplicate bookings and maintain database consistency.
-
-## ✨ Key Features
-
-### Patient Module
-- Patient registration and login.
-- Search doctors by specialization.
-- View doctor profiles and available slots.
-- Book appointments.
-- Cancel or reschedule appointments.
-- View appointment history.
-
-### Doctor Module
-- View scheduled appointments.
-- Manage availability.
-- Access patient appointment details.
-
-### Admin Module
-- Manage doctor information.
-- Manage specializations.
-- Manage doctor availability.
-- View and manage patient appointments.
-
-## 🛠️ Technologies Used
-
-| Component | Technology |
+| Area | Technology |
 |---|---|
-| Frontend | HTML, CSS, JavaScript |
-| Backend | Python Flask |
-| Database | MySQL |
-| Database Management | MySQL Workbench |
-| Code Editor | Visual Studio Code |
-| Version Control | Git and GitHub |
+| Frontend | HTML, CSS, JavaScript modules |
+| Web server | Nginx |
+| Containerization | Docker and Docker Compose |
+| Demo storage | Browser `localStorage` |
+| Planned backend | Python Flask |
+| Planned database | MySQL |
 
-## 🗄️ Database Design
-
-The project will initially include the following six tables:
-
-1. **Patients** – Stores patient information.
-2. **Doctors** – Stores doctor information.
-3. **Specializations** – Stores medical specialization details.
-4. **Availability_Slots** – Stores available appointment dates and time slots.
-5. **Appointments** – Stores appointment booking details.
-6. **Admins** – Stores administrator details.
-
-Primary keys and foreign keys will be used to establish relationships between the tables.
-
-## 📚 DBMS Concepts Implemented
-
-This project demonstrates the following Database Management System concepts:
-
-1. **CRUD Operations** – Create, Read, Update, and Delete records.
-2. **Advanced SQL Queries** – Joins, subqueries, nested queries, and views.
-3. **Normalization** – UNF, 1NF, 2NF, and 3NF.
-4. **Transaction Management** – ACID properties using COMMIT and ROLLBACK.
-5. **Concurrency Control** – Database locking to prevent multiple patients from booking the same appointment slot.
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
 MediSlot/
-│
 ├── frontend/
-│
-├── backend/
-│
-├── database/
-│
-├── docs/
-│
-├── README.md
-└── .gitignore
+│   ├── assets/
+│   │   └── css/
+│   ├── src/
+│   │   ├── data/
+│   │   ├── services/
+│   │   ├── ui/
+│   │   └── app.js
+│   └── index.html
+├── Dockerfile
+├── docker-compose.yml
+├── nginx.conf
+├── .dockerignore
+└── README.md
 ```
 
-## 🚀 Expected Outcome
+## Run Locally
 
-MediSlot aims to provide a simple, reliable, and efficient appointment scheduling platform for multi-specialty clinics. It reduces manual appointment management and helps maintain accurate scheduling records through proper database management.
+Use VS Code Live Server or any static HTTP server:
 
-## 🎓 Project Information
+```powershell
+cd frontend
+npx --yes http-server -p 5500 -a 127.0.0.1
+```
 
-**Project Name:** MediSlot
+Open `http://127.0.0.1:5500/`.
 
-**Domain:** Healthcare
+## Run with Docker
 
-**Project Type:** Database Management System (DBMS) Mini Project
+Docker Desktop must be installed and running.
 
-**Application Area:** Multi-Specialty Clinics
+### Docker Compose
 
----
+```powershell
+docker compose up --build
+```
 
-*Making clinic appointments simpler, smarter, and more convenient with MediSlot.*
+Open `http://localhost:8080/`.
 
-## Frontend Demo
+Stop the container:
 
-The current responsive frontend is in `frontend/`. It includes doctor search,
-specialty filters, appointment booking by available slot, and a schema-oriented
-admin dashboard.
+```powershell
+docker compose down
+```
+
+### Docker CLI
+
+```powershell
+docker build -t medislot .
+docker run --name medislot -p 8080:80 medislot
+```
+
+Stop and remove the container:
+
+```powershell
+docker rm -f medislot
+```
+
+## Demo Data
+
+The frontend includes 20 doctors, 11 specializations, 60 availability slots, and an initial empty patient/appointment dataset.
+
+Data is saved under the browser local storage key:
 
 ```text
-frontend/
-|-- index.html
-|-- assets/css/
-|   |-- style.css
-|   |-- components.css
-|   `-- theme.css
-`-- src/
-    |-- app.js
-    |-- data/demo-data.js
-    |-- services/
-    |   |-- clinic-service.js
-    |   `-- storage-service.js
-    `-- ui/render.js
+medislot_schema_demo_v1
 ```
 
-Open `frontend/index.html` through VS Code Live Server or another local HTTP
-server. This frontend demo stores sample records in browser localStorage; it is
-not yet connected to the Flask API or MySQL database. Password hashes and
-authentication must be handled by the backend and are not stored in the
-frontend.
+To restore the demo catalog, remove that key using the browser developer tools and reload the page.
+
+## Database Plan
+
+The project is organized toward six core tables:
+
+1. `Patients`
+2. `Doctors`
+3. `Specializations`
+4. `Availability_Slots`
+5. `Appointments`
+6. `Admins`
+
+Planned database concepts include CRUD operations, joins, subqueries, normalization, transactions, and concurrency control for duplicate-slot prevention.
+
+## Development Status
+
+The frontend and Docker deployment are currently implemented. Flask authentication, MySQL persistence, server-side booking validation, and production password/security handling have not yet been added.
+
+> Demo only: appointment and patient data are stored in the current browser. Password hashes and authentication must be handled by a backend.
