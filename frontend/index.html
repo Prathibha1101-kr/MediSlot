@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediSlot multi-specialty clinic appointment booking demo">
+  <title>MediSlot | Find care, simply</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+  <div class="topline">Your health, made simpler <span>•</span> Care that fits your schedule</div>
+  <header class="header">
+    <a class="brand" href="#home"><span class="brand-mark">✚</span> medi<span>slot</span></a>
+    <nav class="nav" id="mainNav">
+      <a href="#home">Home</a><a href="#specialties">Specialties</a><a href="#doctors">Find doctors</a><a href="#appointments">My appointments</a>
+    </nav>
+    <button class="btn btn-outline admin-toggle" id="adminToggle">Admin dashboard</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </header>
+
+  <main id="patientView">
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> CARE THAT COMES TO YOU</div>
+        <h1>Good health starts with <em>the right care.</em></h1>
+        <p>Find trusted doctors, explore specialties and book your clinic visit in just a few simple steps.</p>
+        <a class="btn btn-primary" href="#doctors">Find a doctor <span>→</span></a>
+        <div class="trust-row"><div class="avatar-stack"><i>DR</i><i>SM</i><i>AK</i></div><span><b>Care made convenient</b><small>One place for your appointments</small></span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-circle"></div>
+        <div class="hero-icon">✚</div>
+        <div class="floating-card float-one"><span class="float-icon">✓</span><div><b>Easy booking</b><small>Choose a time that works</small></div></div>
+        <div class="floating-card float-two"><span class="float-icon calendar-icon">▦</span><div><b>Care in one place</b><small>Doctors & appointments</small></div></div>
+        <div class="doctor-illustration"><div class="doctor-head"></div><div class="doctor-body"><span>✚</span></div></div>
+      </div>
+    </section>
+
+    <section class="search-panel">
+      <div><label for="searchInput">Find the care you need</label><div class="search-field"><span>⌕</span><input id="searchInput" placeholder="Search doctor or specialty"></div></div>
+      <div><label for="specialtyFilter">Specialty</label><select id="specialtyFilter"><option value="">All specialties</option></select></div>
+      <button class="btn btn-primary" id="searchBtn">Search doctors</button>
+    </section>
+
+    <section class="section" id="specialties">
+      <div class="section-heading"><div><div class="eyebrow">OUR SPECIALTIES</div><h2>Care for every <em>stage of life.</em></h2></div><p>Choose a department to find the right specialist for your needs.</p></div>
+      <div class="specialty-grid" id="specialtyGrid"></div>
+    </section>
+
+    <section class="section doctors-section" id="doctors">
+      <div class="section-heading"><div><div class="eyebrow">MEET OUR SPECIALISTS</div><h2>Find your <em>doctor.</em></h2></div><span class="results-label" id="resultsCount">6 doctors available</span></div>
+      <div class="doctor-grid" id="doctorGrid"></div>
+    </section>
+
+    <section class="booking-section" id="booking">
+      <div class="booking-intro"><div class="eyebrow">SIMPLE & CONVENIENT</div><h2>Book your visit.<br><em>Feel better sooner.</em></h2><p>Enter your patient details, choose a doctor and an available slot, then tell us what you need help with.</p><div class="booking-note">ⓘ Demo only: this page saves data in this browser. Password hashes and authentication belong on the backend.</div></div>
+      <form class="booking-form" id="bookingForm">
+        <h3>Patient & appointment details</h3>
+        <div class="form-grid">
+          <div class="field full"><label for="patientName">Full name</label><input id="patientName" maxlength="100" required placeholder="Enter patient name"></div>
+          <div class="field"><label for="patientPhone">Phone number</label><input id="patientPhone" type="tel" maxlength="15" required placeholder="Phone number"></div>
+          <div class="field full"><label for="patientEmail">Email address</label><input id="patientEmail" type="email" maxlength="100" required placeholder="name@example.com"></div>
+          <div class="field full"><label for="bookingDoctor">Doctor</label><select id="bookingDoctor" required><option value="">Select doctor</option></select></div>
+          <div class="field full"><label for="bookingSlot">Available slot</label><select id="bookingSlot" required disabled><option value="">Choose a doctor first</option></select></div>
+          <div class="field full"><label for="appointmentReason">Reason for visit</label><textarea id="appointmentReason" maxlength="255" rows="3" placeholder="How can the doctor help?"></textarea></div>
+        </div>
+        <button class="btn btn-primary submit-btn" type="submit">Book this appointment <span>→</span></button>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+    </section>
+
+    <section class="section appointments-section" id="appointments">
+      <div class="section-heading"><div><div class="eyebrow">YOUR BOOKINGS</div><h2>My <em>appointments.</em></h2></div><span class="results-label" id="appointmentCount">No appointments yet</span></div>
+      <div id="appointmentList" class="appointment-list"><div class="empty-state">Your appointment requests will appear here.</div></div>
+    </section>
+  </main>
+
+  <main id="adminView" class="admin-view hidden">
+    <section class="admin-hero"><div><div class="eyebrow">MEDISLOT MANAGEMENT</div><h1>Admin <em>dashboard.</em></h1><p>Overview of the clinic's schema records and appointment activity.</p></div><button class="btn btn-outline" id="backToSite">← Back to website</button></section>
+    <section class="admin-stats">
+      <article class="stat-card"><span>Appointments</span><b id="statTotal">0</b><small>All appointment records</small></article>
+      <article class="stat-card"><span>Booked</span><b id="statBooked">0</b><small>Current bookings</small></article>
+      <article class="stat-card"><span>Available slots</span><b id="statSlots">0</b><small>Open for booking</small></article>
+      <article class="stat-card"><span>Patients</span><b id="statPatients">0</b><small>Registered in this demo</small></article>
+    </section>
+    <section class="admin-table-wrap"><div class="table-heading"><div><h2>Appointment requests</h2><p>Review and update booking status.</p></div><button class="btn btn-outline" id="exportCsv">Export CSV ↓</button></div>
+      <div class="table-scroll"><table><thead><tr><th>Patient</th><th>Doctor / specialty</th><th>Slot</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminTableBody"></tbody></table></div>
+      <div class="empty-state" id="adminEmpty">No appointments have been booked yet.</div>
+    </section>
+    <section class="admin-records">
+      <article class="admin-table-wrap"><div class="table-heading"><div><h2>Doctors</h2><p>Doctor records linked to specialties and admins.</p></div></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Specialization</th><th>Admin ID</th></tr></thead><tbody id="adminDoctorsBody"></tbody></table></div></article>
+      <article class="admin-table-wrap"><div class="table-heading"><div><h2>Availability slots</h2><p>Each slot belongs to a doctor and an admin.</p></div></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>Doctor</th><th>Date</th><th>Start</th><th>End</th><th>Status</th></tr></thead><tbody id="adminSlotsBody"></tbody></table></div></article>
+      <article class="admin-table-wrap"><div class="table-heading"><div><h2>Specializations</h2><p>Departments available in the clinic.</p></div></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>Name</th><th>Description</th></tr></thead><tbody id="adminSpecialtiesBody"></tbody></table></div></article>
+      <article class="admin-table-wrap"><div class="table-heading"><div><h2>Patients</h2><p>Patient contact details; password hashes are never shown.</p></div></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th></tr></thead><tbody id="adminPatientsBody"></tbody></table></div></article>
+      <article class="admin-table-wrap"><div class="table-heading"><div><h2>Administrators</h2><p>Admin records linked to doctors and availability slots.</p></div></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th></tr></thead><tbody id="adminAdminsBody"></tbody></table></div></article>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">✚</span> medi<span>slot</span></a><p>Thoughtful care. Simpler appointments.</p><small>© 2026 MediSlot · Browser-only database schema demo</small></footer>
+
+  <div class="modal hidden" id="doctorModal" role="dialog" aria-modal="true" aria-labelledby="modalDoctorName"><div class="modal-card"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div id="modalContent"></div></div></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -106,3 +106,31 @@ MediSlot aims to provide a simple, reliable, and efficient appointment schedulin
 ---
 
 *Making clinic appointments simpler, smarter, and more convenient with MediSlot.*
+
+## Frontend Demo
+
+The current responsive frontend is in `frontend/`. It includes doctor search,
+specialty filters, appointment booking by available slot, and a schema-oriented
+admin dashboard.
+
+```text
+frontend/
+|-- index.html
+|-- assets/css/
+|   |-- style.css
+|   |-- components.css
+|   `-- theme.css
+`-- src/
+    |-- app.js
+    |-- data/demo-data.js
+    |-- services/
+    |   |-- clinic-service.js
+    |   `-- storage-service.js
+    `-- ui/render.js
+```
+
+Open `frontend/index.html` through VS Code Live Server or another local HTTP
+server. This frontend demo stores sample records in browser localStorage; it is
+not yet connected to the Flask API or MySQL database. Password hashes and
+authentication must be handled by the backend and are not stored in the
+frontend.

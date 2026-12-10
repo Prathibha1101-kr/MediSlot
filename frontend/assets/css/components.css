@@ -1,0 +1,71 @@
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  border: 1px solid #e1e9e5;
+  border-radius: 7px;
+  padding: 10px 11px;
+  color: #314947;
+  background: white;
+  font: 12px "DM Sans", sans-serif;
+  outline: none;
+}
+
+.field textarea:focus,
+.field input:focus,
+.field select:focus {
+  border-color: #77bda9;
+  box-shadow: 0 0 0 3px #168b7514;
+}
+
+.admin-records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.admin-records .admin-table-wrap {
+  min-width: 0;
+}
+
+.admin-records table {
+  min-width: 450px;
+}
+
+.admin-records td small,
+#adminTableBody td small {
+  color: #82918d;
+  font-size: 9px;
+}
+
+.status.booked {
+  background: #fff5df;
+  color: #a5762e;
+}
+
+.status.available,
+.status.completed {
+  background: #e6f5ed;
+  color: #20805f;
+}
+
+.status.cancelled {
+  background: #fff0ed;
+  color: #b75e52;
+}
+
+.form-message.error {
+  color: #b75050;
+}
+
+#adminTableBody button + button {
+  margin-left: 5px;
+}
+
+@media (max-width: 650px) {
+  .admin-records {
+    grid-template-columns: 1fr;
+  }
+}
