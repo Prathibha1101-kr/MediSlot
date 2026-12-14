@@ -1,0 +1,68 @@
+
+# =================================
+# PYTHON / FLASK BACKEND
+# =================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# =================================
+# ENVIRONMENT VARIABLES / SECRETS
+# =================================
+.env
+.env.*
+!.env.example
+
+# =================================
+# REACT / VITE FRONTEND
+# =================================
+node_modules/
+dist/
+build/
+.vite/
+
+# =================================
+# LOGS
+# =================================
+*.log
+logs/
+
+# =================================
+# DATABASE / LOCAL DATA
+# =================================
+*.sqlite
+*.sqlite3
+*.db
+
+# =================================
+# IDE / EDITOR
+# =================================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =================================
+# OPERATING SYSTEM
+# =================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =================================
+# TEMPORARY FILES
+# =================================
+*.tmp
+*.bak
+*.temp
