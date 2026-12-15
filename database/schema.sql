@@ -68,14 +68,44 @@ CREATE TABLE IF NOT EXISTS Appointment (
     Reason VARCHAR(255) NOT NULL,
     Patient_ID INT NOT NULL,
     Slot_ID INT NOT NULL,
-    -- Enforces ER booking rule: multiple historical (Cancelled) appointments allowed per slot,
-    -- but at most one active (Booked) appointment per slot at any time.
-    Active_Slot_ID INT AS (CASE WHEN Appointment_Status = 'Booked' THEN Slot_ID ELSE NULL END) PERSISTENT,
     CONSTRAINT fk_appointment_patient
         FOREIGN KEY (Patient_ID) REFERENCES Patient(Patient_ID)
         ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT fk_appointment_slot
         FOREIGN KEY (Slot_ID) REFERENCES Availability_Slot(Slot_ID)
-        ON UPDATE CASCADE ON DELETE RESTRICT,
-    CONSTRAINT uq_one_active_appt_per_slot UNIQUE (Active_Slot_ID)
+        ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
+
+-- Enforces ER booking rule: multiple historical (Cancelled) appointments allowed per slot,
+-- but at most one active (Booked) appointment per slot at any time.
+DELIMITER //
+
+CREATE TRIGGER trg_appointment_one_active_ins
+BEFORE INSERT ON Appointment
+FOR EACH ROW
+BEGIN
+    IF NEW.Appointment_Status = 'Booked' AND EXISTS (
+        SELECT 1 FROM Appointment
+        WHERE Slot_ID = NEW.Slot_ID AND Appointment_Status = 'Booked'
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Slot already has an active Booked appointment';
+    END IF;
+END//
+
+CREATE TRIGGER trg_appointment_one_active_upd
+BEFORE UPDATE ON Appointment
+FOR EACH ROW
+BEGIN
+    IF NEW.Appointment_Status = 'Booked' AND EXISTS (
+        SELECT 1 FROM Appointment
+        WHERE Slot_ID = NEW.Slot_ID
+          AND Appointment_Status = 'Booked'
+          AND Appointment_ID <> NEW.Appointment_ID
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Slot already has an active Booked appointment';
+    END IF;
+END//
+
+DELIMITER ;
