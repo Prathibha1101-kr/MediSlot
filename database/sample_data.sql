@@ -14,17 +14,17 @@ INSERT INTO Specialization (Specialization_ID, Specialization_Name, Description)
 -- 2. Admins (2)
 -- Demo password for sample admins: Admin@123
 INSERT INTO Admin (Admin_ID, Name, Email, Password_Hash) VALUES
-(1, 'Kavita Deshmukh', 'kavita.admin@medislot.local', 'pbkdf2:sha256:600000$medislotadmin1$c5b6e2f7f2b8a3f9f6d4c1b8a7e5d4c3b2a1f0e9d8c7b6a5f4e3d2c1b0a9f8e7'),
-(2, 'Suresh Menon', 'suresh.admin@medislot.local', 'pbkdf2:sha256:600000$medislotadmin2$d6c7f3a8a3c9b4a0a7e5d2c9b8f6e5d4c3b2a1f0e9d8c7b6a5f4e3d2c1b0a9f8');
+(1, 'Kavita Deshmukh', 'kavita.admin@medislot.local', 'scrypt:32768:8:1$ejIhwbTcZ7XsTAmz$77a20fc69dd7afb2445aed4bfc37e14bfe9e2390cd373b6f2109fa5621a5d53267a44680c337174592c11b2a4f0efb48bd695ab4e5f4e90427e51f1199369d9b'),
+(2, 'Suresh Menon', 'suresh.admin@medislot.local', 'scrypt:32768:8:1$ejIhwbTcZ7XsTAmz$77a20fc69dd7afb2445aed4bfc37e14bfe9e2390cd373b6f2109fa5621a5d53267a44680c337174592c11b2a4f0efb48bd695ab4e5f4e90427e51f1199369d9b');
 
 -- 3. Patients (5)
 -- Demo password for sample patients: Patient@123
 INSERT INTO Patient (Patient_ID, Name, Email, Phone, Password_Hash) VALUES
-(1, 'Aarav Sharma', 'aarav.sharma@example.com', '9876543210', 'pbkdf2:sha256:600000$medislotpat1$a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0'),
-(2, 'Diya Patel', 'diya.patel@example.com', '9876543211', 'pbkdf2:sha256:600000$medislotpat2$b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef01'),
-(3, 'Kabir Verma', 'kabir.verma@example.com', '9876543212', 'pbkdf2:sha256:600000$medislotpat3$c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef012'),
-(4, 'Neha Gupta', 'neha.gupta@example.com', '9876543213', 'pbkdf2:sha256:600000$medislotpat4$d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0123'),
-(5, 'Rohan Joshi', 'rohan.joshi@example.com', '9876543214', 'pbkdf2:sha256:600000$medislotpat5$e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef01234');
+(1, 'Aarav Sharma', 'aarav.sharma@example.com', '9876543210', 'scrypt:32768:8:1$4byRvci0ky96qbWg$4d031768fba02fa0343be382038335a10e31ae89d543fe293306eaeba26657a1d652820cafd9a80e6a7d2adeecfadb039ea5bd0af2d782e8367a07e2b95c6400'),
+(2, 'Diya Patel', 'diya.patel@example.com', '9876543211', 'scrypt:32768:8:1$4byRvci0ky96qbWg$4d031768fba02fa0343be382038335a10e31ae89d543fe293306eaeba26657a1d652820cafd9a80e6a7d2adeecfadb039ea5bd0af2d782e8367a07e2b95c6400'),
+(3, 'Kabir Verma', 'kabir.verma@example.com', '9876543212', 'scrypt:32768:8:1$4byRvci0ky96qbWg$4d031768fba02fa0343be382038335a10e31ae89d543fe293306eaeba26657a1d652820cafd9a80e6a7d2adeecfadb039ea5bd0af2d782e8367a07e2b95c6400'),
+(4, 'Neha Gupta', 'neha.gupta@example.com', '9876543213', 'scrypt:32768:8:1$4byRvci0ky96qbWg$4d031768fba02fa0343be382038335a10e31ae89d543fe293306eaeba26657a1d652820cafd9a80e6a7d2adeecfadb039ea5bd0af2d782e8367a07e2b95c6400'),
+(5, 'Rohan Joshi', 'rohan.joshi@example.com', '9876543214', 'scrypt:32768:8:1$4byRvci0ky96qbWg$4d031768fba02fa0343be382038335a10e31ae89d543fe293306eaeba26657a1d652820cafd9a80e6a7d2adeecfadb039ea5bd0af2d782e8367a07e2b95c6400');
 
 -- 4. Doctors (5)
 INSERT INTO Doctor (Doctor_ID, Name, Email, Phone, Specialization_ID, Admin_ID) VALUES
