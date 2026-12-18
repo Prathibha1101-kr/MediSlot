@@ -115,3 +115,20 @@ def test_get_missing_doctor_returns_404(client, monkeypatch):
 
     res = client.get("/api/doctors/999")
     assert res.status_code == 404
+
+
+def test_delete_doctor_requires_admin_403(client):
+    token = create_token(1, "patient", "Aarav", "aarav@example.com")
+    res = client.delete("/api/admin/doctors/1", headers={"Authorization": f"Bearer {token}"})
+    assert res.status_code == 403
+
+
+def test_delete_doctor_success_200(client, monkeypatch):
+    cursor = MagicMock()
+    cursor.fetchone.return_value = {"Doctor_ID": 6, "Name": "Dr. Test"}
+    _mock_tx(monkeypatch, "routes.doctors.db_transaction", cursor)
+    token = create_token(1, "admin", "Kavita", "kavita.admin@medislot.local")
+
+    res = client.delete("/api/admin/doctors/6", headers={"Authorization": f"Bearer {token}"})
+    assert res.status_code == 200
+    assert res.get_json()["success"] is True

@@ -47,6 +47,8 @@ export const api = {
     }),
   createDoctor: (payload) =>
     request('/admin/doctors', { method: 'POST', body: JSON.stringify(payload) }),
+  deleteDoctor: (doctorId) =>
+    request(`/admin/doctors/${doctorId}`, { method: 'DELETE' }),
   createSlot: (payload) =>
     request('/admin/slots', { method: 'POST', body: JSON.stringify(payload) }),
   getAdminAppointments: () => request('/admin/appointments'),

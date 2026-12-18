@@ -38,6 +38,20 @@ export default function AdminPortalPage() {
     }
   }
 
+  async function handleDeleteDoctor(doctor) {
+    if (!window.confirm(`Delete ${doctor.Name} and their associated slots/appointments?`)) {
+      return;
+    }
+    setToast({ type: '', text: '' });
+    try {
+      await api.deleteDoctor(doctor.Doctor_ID);
+      setToast({ type: 'success', text: `${doctor.Name} deleted successfully.` });
+      loadAdminData();
+    } catch (err) {
+      setToast({ type: 'error', text: err.message });
+    }
+  }
+
   async function handleAddSlot(e) {
     e.preventDefault();
     setToast({ type: '', text: '' });
@@ -175,6 +189,45 @@ export default function AdminPortalPage() {
             Publish Slot
           </button>
         </form>
+      </div>
+
+      <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-3 overflow-x-auto">
+        <div className="flex items-center justify-between">
+          <h3 className="text-sm font-semibold text-slate-900">Manage Doctors</h3>
+          <span className="text-xs text-slate-500">{doctors.length} doctor(s)</span>
+        </div>
+        <table className="w-full text-left text-xs border-collapse min-w-[560px]">
+          <thead>
+            <tr className="border-b border-slate-200 text-slate-500">
+              <th className="py-2 pr-3">ID</th>
+              <th className="py-2 pr-3">Name</th>
+              <th className="py-2 pr-3">Specialization</th>
+              <th className="py-2 pr-3">Email</th>
+              <th className="py-2 pr-3">Phone</th>
+              <th className="py-2 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {doctors.map((d) => (
+              <tr key={d.Doctor_ID}>
+                <td className="py-2 pr-3 font-mono">#{d.Doctor_ID}</td>
+                <td className="py-2 pr-3 font-medium text-slate-900">{d.Name}</td>
+                <td className="py-2 pr-3 text-emerald-700">{d.Specialization_Name}</td>
+                <td className="py-2 pr-3 text-slate-600">{d.Email}</td>
+                <td className="py-2 pr-3 text-slate-600">{d.Phone}</td>
+                <td className="py-2 text-right">
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteDoctor(d)}
+                    className="px-2.5 py-1 rounded-md border border-rose-500/40 text-rose-600 hover:bg-rose-50 font-medium"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
       <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-3 overflow-x-auto">

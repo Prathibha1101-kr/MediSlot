@@ -126,3 +126,33 @@ def create_doctor():
         "message": "Doctor created successfully",
         "doctor_id": doctor_id,
     }), 201
+
+
+@doctors_bp.delete("/api/admin/doctors/<int:doctor_id>")
+@require_auth(allowed_roles=["admin"])
+def delete_doctor(doctor_id):
+    with db_transaction() as cursor:
+        cursor.execute(
+            "SELECT Doctor_ID, Name FROM Doctor WHERE Doctor_ID = %s FOR UPDATE",
+            (doctor_id,),
+        )
+        doctor = cursor.fetchone()
+        if not doctor:
+            return jsonify({"success": False, "error": "Doctor not found"}), 404
+
+        # Clean up dependent appointments and availability slots in FK-safe order
+        cursor.execute(
+            """
+            DELETE a FROM Appointment a
+            JOIN Availability_Slot s ON a.Slot_ID = s.Slot_ID
+            WHERE s.Doctor_ID = %s
+            """,
+            (doctor_id,),
+        )
+        cursor.execute("DELETE FROM Availability_Slot WHERE Doctor_ID = %s", (doctor_id,))
+        cursor.execute("DELETE FROM Doctor WHERE Doctor_ID = %s", (doctor_id,))
+
+    return jsonify({
+        "success": True,
+        "message": f"Doctor '{doctor['Name']}' deleted successfully",
+    }), 200
