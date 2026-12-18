@@ -9,6 +9,7 @@ export default function AdminPortalPage() {
 
   const [docForm, setDocForm] = useState({ doctor_id: '', name: '', email: '', phone: '', specialization_id: '' });
   const [slotForm, setSlotForm] = useState({ slot_id: '', doctor_id: '', available_date: '', start_time: '09:00', end_time: '09:30' });
+  const [doctorSearch, setDoctorSearch] = useState('');
 
   async function loadAdminData() {
     const [specRes, docRes, apptRes] = await Promise.all([
@@ -63,6 +64,17 @@ export default function AdminPortalPage() {
       setToast({ type: 'error', text: err.message });
     }
   }
+
+  const filteredDoctors = doctors.filter((d) => {
+    const q = doctorSearch.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      d.Name.toLowerCase().includes(q) ||
+      d.Specialization_Name.toLowerCase().includes(q) ||
+      d.Email.toLowerCase().includes(q) ||
+      String(d.Doctor_ID).includes(q)
+    );
+  });
 
   return (
     <section className="space-y-5">
@@ -192,9 +204,18 @@ export default function AdminPortalPage() {
       </div>
 
       <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-3 overflow-x-auto">
-        <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-slate-900">Manage Doctors</h3>
-          <span className="text-xs text-slate-500">{doctors.length} doctor(s)</span>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <h3 className="text-sm font-semibold text-slate-900">Manage Doctors</h3>
+            <span className="text-xs text-slate-500">{filteredDoctors.length} of {doctors.length}</span>
+          </div>
+          <input
+            type="text"
+            value={doctorSearch}
+            onChange={(e) => setDoctorSearch(e.target.value)}
+            placeholder="Search by name, specialization, email, or ID..."
+            className="text-xs px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:border-emerald-600 w-full sm:w-72"
+          />
         </div>
         <table className="w-full text-left text-xs border-collapse min-w-[560px]">
           <thead>
@@ -208,7 +229,14 @@ export default function AdminPortalPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {doctors.map((d) => (
+            {!filteredDoctors.length && (
+              <tr>
+                <td colSpan={6} className="py-4 text-center text-slate-500">
+                  No matching doctors found.
+                </td>
+              </tr>
+            )}
+            {filteredDoctors.map((d) => (
               <tr key={d.Doctor_ID}>
                 <td className="py-2 pr-3 font-mono">#{d.Doctor_ID}</td>
                 <td className="py-2 pr-3 font-medium text-slate-900">{d.Name}</td>
